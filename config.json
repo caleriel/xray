@@ -1,0 +1,67 @@
+{
+    "log": {
+        "loglevel": "info"
+    },
+    "api": {
+        "tag": "api",
+        "listen": "127.0.0.1:8080",
+        "services": ["HandlerService","LoggerService","StatsService"]
+    },
+    "policy": {
+        "levels": {
+            "0": {
+            "statsUserUplink": true,
+            "statsUserDownlink": true
+            }
+        },
+        "system": {
+      "statsInboundUplink": true,
+      "statsInboundDownlink": true,
+      "statsOutboundUplink": true,
+      "statsOutboundDownlink": true
+        }
+    },
+    "inbounds": [
+        {
+            "listen": "127.0.0.1",
+            "port": 10808,
+            "protocol": "socks",
+            "settings": {
+                "udp": true,
+                "ip": "127.0.0.1"
+            }
+        }
+    ],
+    "outbounds": [
+        {
+            "tag": "proxy",
+            "protocol": "vless",
+            "settings": {
+                "vnext": [
+                    {
+                        "address": "144.31.117.185",
+                        "port": 4431,
+                        "users": [
+                            {
+                                "id": "d3072df6-10bb-4427-8469-44d1321c7ee3",
+                                "encryption": "none"
+                            }
+                        ]
+                    }
+                ]
+            },
+                "streamSettings": {
+                "network": "tcp",
+                "security": "reality",
+                "realitySettings": {
+                    "fingerprint": "firefox",
+                    "serverName": "cloudflare.com",
+                    "publicKey": "oX3CLFKP2GS-4iNnuJDzTbAqtu2ufcRXwTe1isq8IlA",
+                    "spiderX": "",
+                    "shortId": "bf4bb0af371c21f1"
+                }
+            }
+        }
+    ],
+    "stats": {}
+}
